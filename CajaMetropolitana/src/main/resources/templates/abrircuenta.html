@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Abrir cuenta - Caja Metropolitana</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="page">
+    <div class="container form-layout">
+        <section>
+            <h1>Crear cuenta digital</h1>
+            <p class="page-intro">Registra tus datos para activar tu acceso a Caja Metropolitana de Lima.</p>
+            <p th:if="${error}" th:text="${error}" class="error-message"></p>
+        </section>
+
+        <form class="form-card" th:action="@{/abrir-cuenta}" method="post">
+            <label>Nombres</label>
+            <input type="text" name="nombres" placeholder="Ingresa tus nombres" required>
+
+            <label>Apellidos</label>
+            <input type="text" name="apellidos" placeholder="Ingresa tus apellidos" required>
+
+            <label>DNI</label>
+            <input type="text" name="dni" placeholder="Ingresa tu DNI" required>
+
+            <label>Celular</label>
+            <input type="text" name="celular" placeholder="Ingresa tu celular" required>
+
+            <label>Correo</label>
+            <input type="email" name="correo" placeholder="Ingresa tu correo" required>
+
+            <label>Clave web</label>
+            <input type="password" name="claveWeb" placeholder="Crea tu clave web" required>
+
+            <label>Confirmar clave web</label>
+            <input type="password" name="confirmarClaveWeb" placeholder="Repite tu clave web" required>
+
+            <button type="submit" class="btn btn-primary">Crear cuenta</button>
+        </form>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

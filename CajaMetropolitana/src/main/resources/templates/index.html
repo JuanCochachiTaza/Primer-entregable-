@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Caja Metropolitana de Lima</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-copy">
+                <h1>Pide tu Tarjeta de Crédito Caja Metropolitana</h1>
+                <p>Hazlo en minutos desde la web, de forma rápida y segura.</p>
+                <a href="/abrir-cuenta" class="btn btn-primary hero-btn">Pídela aquí</a>
+            </div>
+
+            <div class="hero-art">
+                <div class="orange-shape"></div>
+                <div class="card card-gold">VISA<br><span>Crédito</span></div>
+                <div class="card card-dark">Caja Metro<br><span>Platinum</span></div>
+                <div class="card card-blue">Cuenta Digital<br><span>Débito</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="quick-section">
+        <div class="container">
+            <h2>¿Qué necesitas hacer hoy?</h2>
+
+            <div class="quick-grid">
+                <a href="/abrir-cuenta" class="quick-card">
+                    <span>Abrir una cuenta</span>
+                    <strong>Empieza 100% online</strong>
+                </a>
+                <a href="/productos" class="quick-card">
+                    <span>Ver productos</span>
+                    <strong>Tarjetas, cuentas y préstamos</strong>
+                </a>
+                <a href="/banca-internet" class="quick-card">
+                    <span>Entrar a banca digital</span>
+                    <strong>Consulta tus operaciones</strong>
+                </a>
+                <a href="#" class="quick-card">
+                    <span>Solicitar préstamo</span>
+                    <strong>Evalúa tu crédito</strong>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section">
+        <div class="container">
+            <h2>Productos para ti</h2>
+
+            <div class="product-grid">
+                <article class="product-card" th:each="producto : ${productos}">
+                    <span th:text="${producto.tipo}">tipo</span>
+                    <h3 th:text="${producto.nombre}">Producto</h3>
+                    <p th:text="${producto.descripcion}">Descripción</p>
+                    <a href="/productos">Conocer más</a>
+                </article>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="chat-button">☰</div>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

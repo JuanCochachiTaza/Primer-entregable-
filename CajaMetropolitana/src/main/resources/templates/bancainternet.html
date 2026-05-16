@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Banca por Internet - Caja Metropolitana</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="login-page">
+    <section class="login-box">
+        <h1>Banca por Internet</h1>
+        <p>Ingresa de forma segura a tus operaciones.</p>
+        <p th:if="${mensaje}" th:text="${mensaje}" class="success-message"></p>
+        <p th:if="${error}" th:text="${error}" class="error-message"></p>
+
+        <form th:action="@{/banca-internet}" method="post">
+            <label>DNI o usuario</label>
+            <input type="text" name="dni" placeholder="Ingresa tu DNI" required>
+
+            <label>Clave web</label>
+            <input type="password" name="claveWeb" placeholder="Ingresa tu clave" required>
+
+            <button type="submit" class="btn btn-primary">Ingresar</button>
+        </form>
+
+        <div class="login-actions">
+            <a th:href="@{/abrir-cuenta}" class="btn btn-outline">Crear cuenta</a>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

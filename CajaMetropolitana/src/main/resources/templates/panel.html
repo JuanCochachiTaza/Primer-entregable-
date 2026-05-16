@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi espacio - Caja Metropolitana</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="page">
+    <div class="container panel-layout">
+        <section class="panel-hero">
+            <div>
+                <span class="panel-kicker">Mi espacio Caja Metropolitana</span>
+                <h1>Hola, <span th:text="${clienteNombre}">cliente</span></h1>
+                <p class="page-intro">Elige una operación para continuar.</p>
+            </div>
+            <a th:href="@{/cerrar-sesion}" class="btn btn-outline">Cerrar sesión</a>
+        </section>
+
+        <section class="panel-grid">
+            <a href="#" class="panel-card">
+                <span>Cuentas</span>
+                <strong>Abrir cuenta de ahorros</strong>
+                <p>Crea una cuenta digital para administrar tu dinero.</p>
+            </a>
+
+            <a href="#" class="panel-card">
+                <span>Tarjetas</span>
+                <strong>Solicitar tarjeta</strong>
+                <p>Evalúa una tarjeta de débito o crédito.</p>
+            </a>
+
+            <a href="#" class="panel-card">
+                <span>Créditos</span>
+                <strong>Pedir préstamo</strong>
+                <p>Consulta opciones de financiamiento personal.</p>
+            </a>
+
+            <a href="#" class="panel-card">
+                <span>Perfil</span>
+                <strong>Mis datos</strong>
+                <p>Revisa la información registrada en tu cuenta.</p>
+            </a>
+        </section>
+    </div>
+</main>
+
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
